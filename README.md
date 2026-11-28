@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="scr-bcb-governanca-financeira-banner.png" alt="SCR BCB Governança Financeira Banner" width="100%">
+  <img src="1795844960776.gif" alt="Estrutura Analítica em Colunas e Órbitas de Dados — Visualização em Movimento" title="Estrutura Analítica em Colunas e Órbitas de Dados — Visualização em Movimento" width="100%">
 </p>
 
 <p align="center">
