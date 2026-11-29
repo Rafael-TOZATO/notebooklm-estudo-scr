@@ -3,19 +3,13 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Status-AI%20Engineer-success?style=for-the-badge&logo=git" alt="Status">
-  <img src="https://img.shields.io/badge/Qualidade-ISO%209001-blue?style=for-the-badge&logo=checkmarx&logoColor=white" alt="ISO 9001">
-  <img src="https://img.shields.io/badge/Governança-Indústria%204.0-orange?style=for-the-badge&logo=databricks&logoColor=white" alt="Indústria 4.0">
-  <img src="https://img.shields.io/badge/Python-%20AI-yellow?style=for-the-badge&logo=python&logoColor=white" alt="Python & IA">
-  <img src="https://img.shields.io/badge/Lean%20Six%20Sigma-Green%20Belt-purple?style=for-the-badge&logo=ercot&logoColor=white" alt="Lean Six Sigma">
+  <img src="https://img.shields.io/badge/NotebookLM-Curadoria%20%26%20IA-4285F4?style=for-the-badge&logo=google&logoColor=white" alt="NotebookLM">
+  <img src="https://img.shields.io/badge/Python-An%C3%A1lise%20%26%20Dados-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/Git%20%26%20GitHub-Versionamento-181717?style=for-the-badge&logo=github&logoColor=white" alt="Git e GitHub">
+  <img src="https://img.shields.io/badge/Branch%20Protection-Ativo-16A34A?style=for-the-badge&logo=githubactions&logoColor=white" alt="Branch Protection Ativo">
 </p>
 
 # Documentação Oficial: Sistema de Informações de Crédito (SCR) e Governança Financeira
-
-> **AI Engineer | Especialista em Governança 4.0 e Qualidade | Engenheiro Químico**  
-> [Mauá, SP](mailto:ornelas.tozato@gmail.com) | [LinkedIn](https://www.linkedin.com/in/rafaeltozato81) | [GitHub](https://github.com/Rafael-TOZATO) | [Portfólio PWA](https://tozato-dev-hub.vercel.app) | [Medium](https://medium.com/@ornelas.tozato)
-
-![Branch Protection](https://img.shields.io/badge/branch%20protection-active-success)
 
 Este documento consolida as diretrizes oficiais do Banco Central (BCB), o funcionamento prático do SCR e sua aplicação estratégica na gestão de passivos e no desenvolvimento de carreira.
 
@@ -54,11 +48,12 @@ O relatório detalhado fornecido como fonte ilustra a estrutura de dados que o B
 ## 6. Considerações Finais
 O Sistema de Informações de Crédito (SCR) do Banco Central transcende a mera consulta de débitos, configurando-se como um instrumento essencial de governança pessoal e transparência sistêmica. Ao consolidar o histórico financeiro do cidadão em âmbito nacional, a ferramenta exige rigor, planejamento e monitoramento constante.
 
-## Autor
+---
 
-**Rafael Ornelas Tozato**
-
-Engenharia Química | Garantia da Qualidade | Governança 4.0
+<p align="center">
+  <b>Rafael Ornelas Tozato</b><br>
+  Engenharia Química | Garantia da Qualidade | Governança 4.0
+</p>
 
 ## 📬 CONTATOS E PERFIS
 
@@ -84,3 +79,4 @@ Engenharia Química | Garantia da Qualidade | Governança 4.0
 
 📬 **CONTACT**
 * **E-mail:**<br>ornelas.tozato@gmail.com
+  
