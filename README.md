@@ -34,6 +34,8 @@ Um registro no SCR não constitui, isoladamente, pontuação de crédito nem imp
 ├── SKILL.md
 ├── AGENSI_LISTING_METADATA.md
 ├── VALIDATION_REPORT.md
+├── reports/
+│   └── scr-relatorio-demonstrativo.md
 ├── tests/
 │   ├── test_reconciliation.py
 │   └── fixtures/
@@ -44,10 +46,11 @@ Um registro no SCR não constitui, isoladamente, pontuação de crédito nem imp
     └── output-report-template.md
 ```
 
-- **SKILL.md:** instruções universais da habilidade.
+- **SKILL.md:** instruções universais da habilidade, versão 1.0.1.
 - **AGENSI_LISTING_METADATA.md:** textos de anúncio, demonstração, compatibilidade, categorias e permissões.
 - **references/:** referências oficiais, regras de análise e modelo de relatório.
-- **tests/:** teste determinístico com dados explicitamente fictícios. Não substitui validação com um relatório SCR real.
+- **tests/:** teste determinístico com dados explicitamente fictícios.
+- **reports/:** relatório demonstrativo em Markdown. A versão PDF acompanha o pacote de distribuição.
 
 ## Como utilizar
 
@@ -71,15 +74,15 @@ Consulte as referências, datas de atualização e limites de interpretação em
 
 ## Validação
 
-O repositório inclui um teste determinístico de conciliação com instituições e valores fictícios. O teste verifica a separação de categorias, os totais por data-base e a variação entre períodos.
+O teste determinístico confirmou a separação das categorias e os cálculos para dois períodos sintéticos. Consulte o [registro de validação](VALIDATION_REPORT.md) e o [relatório demonstrativo](reports/scr-relatorio-demonstrativo.md).
 
-Para executar:
+Para reproduzir o teste:
 
 ```bash
 python tests/test_reconciliation.py
 ```
 
-A validação com um relatório SCR real em PDF ou imagem permanece condicionada ao fornecimento de um documento de teste com dados pessoais ocultados. O teste sintético não comprova a extração por OCR nem a compatibilidade com todos os leiautes do Registrato.
+**Limite de validação:** a extração de documentos SCR reais, OCR e variações de leiaute ainda não foi homologada, pois nenhum relatório autêntico foi disponibilizado para o teste. A amostra sintética não é apresentada como prova de extração real.
 
 ## Privacidade e tratamento de dados
 
