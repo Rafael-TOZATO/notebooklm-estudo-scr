@@ -2,19 +2,19 @@
 
 **Validation date:** 2026-12-14  
 **Repository:** Rafael-TOZATO/notebooklm-estudo-scr  
-**Scope:** static package checks and deterministic synthetic reconciliation test.
+**Scope:** package structure, official-source review, and deterministic synthetic reconciliation test.
 
 ## Result
 
 | Validation item | Result | Evidence |
 |---|---|---|
-| Universal SKILL.md exists and has YAML frontmatter | PASS | `SKILL.md` |
-| Official Banco Central reference file exists | PASS | `references/official-sources.md` |
-| Report output template exists | PASS | `references/output-report-template.md` |
-| Agensi listing metadata exists | PASS | `AGENSI_LISTING_METADATA.md` |
+| Universal SKILL.md and YAML frontmatter | PASS | `SKILL.md`, version 1.0.1 |
+| Official Banco Central references | PASS | `references/official-sources.md`, reviewed 2026-12-14 |
+| Report output template | PASS | `references/output-report-template.md` |
+| Agensi listing metadata | PASS | `AGENSI_LISTING_METADATA.md` |
 | Category separation test | PASS | `tests/test_reconciliation.py` |
 | Period-specific debt aggregation | PASS | Synthetic fixture, 2026-04 and 2026-05 |
-| Debt change arithmetic | PASS | R$ 1,550.00 to R$ 2,250.00; delta R$ 700.00 |
+| Debt change arithmetic | PASS | R$ 1,550.00 to R$ 2,250.00; +R$ 700.00; +45.16% |
 | Real SCR report extraction | NOT RUN | No real SCR report was supplied |
 | PDF/image OCR and layout variation | NOT RUN | Not covered by the deterministic fixture |
 | Live Registrato or Banco Central integration | OUT OF SCOPE | Skill explicitly does not connect to these systems |
@@ -48,7 +48,7 @@ Expected output:
 PASS: fixture is explicitly synthetic
 PASS: debt balances are summed separately by data-base
 PASS: limits, co-obligations, and credit-to-release remain separate
-PASS: debt balance change 2026-04 -> 2026-05 = R$ 700.00
+PASS: debt balance change 2026-04 -> 2026-05 = R$ 700.00 (45.16%)
 LIMIT: no real SCR PDF/image extraction or Registrato behavior tested
 ```
 
