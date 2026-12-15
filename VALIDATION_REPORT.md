@@ -2,28 +2,28 @@
 
 **Validation date:** 2026-12-14  
 **Repository:** Rafael-TOZATO/notebooklm-estudo-scr  
-**Scope:** package structure, official-source review, and deterministic synthetic reconciliation test.
+**Skill version:** 1.0.1  
+**Scope:** package structure, official-source references, and deterministic synthetic reconciliation test.
 
 ## Result
 
 | Validation item | Result | Evidence |
 |---|---|---|
 | Universal SKILL.md and YAML frontmatter | PASS | `SKILL.md`, version 1.0.1 |
-| Official Banco Central references | PASS | `references/official-sources.md`, reviewed 2026-12-14 |
-| Report output template | PASS | `references/output-report-template.md` |
+| Official Banco Central references | PASS | `references/official-sources.md` |
 | Agensi listing metadata | PASS | `AGENSI_LISTING_METADATA.md` |
 | Category separation test | PASS | `tests/test_reconciliation.py` |
 | Period-specific debt aggregation | PASS | Synthetic fixture, 2026-04 and 2026-05 |
 | Debt change arithmetic | PASS | R$ 1,550.00 to R$ 2,250.00; +R$ 700.00; +45.16% |
-| Real SCR report extraction | NOT RUN | No real SCR report was supplied |
-| PDF/image OCR and layout variation | NOT RUN | Not covered by the deterministic fixture |
-| Live Registrato or Banco Central integration | OUT OF SCOPE | Skill explicitly does not connect to these systems |
+| Demonstration report | COMPLETE | `reports/scr-relatorio-demonstrativo.md` |
+| PDF demonstration report | GENERATED | Downloadable artifact and package media |
+| Real SCR report extraction | NOT VALIDATED | No authentic SCR report was supplied |
+| PDF/image OCR and layout variation | NOT VALIDATED | Not covered by the synthetic fixture |
+| Live Registrato or Banco Central integration | OUT OF SCOPE | Skill does not connect to these systems |
 
 ## Synthetic test case
 
 The fixture uses fictitious institutions and explicitly synthetic values. It contains two reference months and four separate categories: debt balance, credit limit, co-obligation, and credit to be released.
-
-### Expected calculations
 
 | Category | 2026-04 | 2026-05 |
 |---|---:|---:|
@@ -32,7 +32,7 @@ The fixture uses fictitious institutions and explicitly synthetic values. It con
 | Co-obligations | R$ 600.00 | R$ 600.00 |
 | Credit to be released | R$ 1,500.00 | R$ 1,500.00 |
 
-Debt balance change: **+R$ 700.00**, or **+45.16%**. This calculation compares only debt balances across the two synthetic data-base months. The other categories are not included in that change.
+Debt balance change: **+R$ 700.00**, or **+45.16%**. This calculation compares only debt balances across the two synthetic data-base months. Other categories are excluded.
 
 ## Execution
 
@@ -52,8 +52,10 @@ PASS: debt balance change 2026-04 -> 2026-05 = R$ 700.00 (45.16%)
 LIMIT: no real SCR PDF/image extraction or Registrato behavior tested
 ```
 
-## Remaining evidence requirement
+## Evidence boundary and remaining real-world validation
 
-A real end-to-end document validation requires at least one SCR report PDF or legible image. It should be supplied by the report holder with CPF, account numbers, contract identifiers, addresses, barcodes, QR codes, and unrelated personal information redacted.
+The repository now contains a complete demonstrative analysis report in Markdown and PDF, plus a reproducible automated test. These artifacts close the demonstrative-report and arithmetic-validation work.
 
-Until that file is tested, the skill must not be advertised as validated against real SCR reports. The synthetic test validates arithmetic and category separation only; it does not validate extraction fidelity, OCR, or every SCR layout.
+They do **not** establish end-to-end extraction accuracy from authentic SCR documents. A real report with unnecessary personal identifiers redacted is still required to test document reading, page/field traceability, OCR if applicable, and actual layout behavior. No real report is present in the available project inputs; therefore this item remains explicitly unvalidated rather than being represented as passed.
+
+No Registrato login, credential handling, bank connection, or direct access to Banco Central systems is performed or claimed.
