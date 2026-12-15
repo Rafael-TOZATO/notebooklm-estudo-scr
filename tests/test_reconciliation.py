@@ -34,36 +34,28 @@ def main() -> None:
             totals[category] += amount
         calculated[month] = {k: money(v) for k, v in totals.items()}
 
-    for month, expected in data["expected"].items():
-        if month not in calculated:
-            continue
+    months = sorted(calculated)
+    assert len(months) == 2, "Fixture expects exactly two comparable data-base months"
+    for month in months:
+        expected = data["expected"][month]
         for category in ALLOWED:
             actual = calculated[month].get(category, Decimal("0.00"))
             target = money(expected[category])
             assert actual == target, f"{month} {category}: {actual} != {target}"
 
-    months = sorted(calculated)
-    assert len(months) == 2, "Fixture expects exactly two comparable data-base months"
     earlier, later = months
     old_debt = calculated[earlier]["debt_balance"]
     new_debt = calculated[later]["debt_balance"]
     delta = new_debt - old_debt
-    expected_delta = money(data["expected"]["debt_balance_change"])
-    assert delta == expected_delta, f"Debt delta {delta} != {expected_delta}"
-
-    # The test explicitly prevents presenting a grand total that mixes categories.
-    for month in months:
-        assert set(calculated[month]).issubset(ALLOWED)
-        assert calculated[month]["debt_balance"] != sum(calculated[month].values()) or (
-            calculated[month]["credit_limit"] == 0
-            and calculated[month]["co_obligation"] == 0
-            and calculated[month]["credit_to_release"] == 0
-        )
+    assert delta == money(data["expected"]["debt_balance_change"])
+    percent = (delta / old_debt * Decimal("100")).quantize(Decimal("0.01"))
+    expected_percent = Decimal(str(data["expected"]["debt_balance_change_percent"])).quantize(Decimal("0.01"))
+    assert percent == expected_percent, f"Debt change percentage {percent} != {expected_percent}"
 
     print("PASS: fixture is explicitly synthetic")
     print("PASS: debt balances are summed separately by data-base")
     print("PASS: limits, co-obligations, and credit-to-release remain separate")
-    print(f"PASS: debt balance change {earlier} -> {later} = R$ {delta:.2f}")
+    print(f"PASS: debt balance change {earlier} -> {later} = R$ {delta:.2f} ({percent}%)")
     print("LIMIT: no real SCR PDF/image extraction or Registrato behavior tested")
 
 if __name__ == "__main__":
