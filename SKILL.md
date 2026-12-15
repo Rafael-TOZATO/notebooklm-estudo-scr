@@ -1,7 +1,7 @@
 ---
 name: SCR Financial Intelligence
 description: Analyze Brazilian Central Bank SCR reports, organize credit obligations, compare reporting periods, identify inconsistencies, and prepare clear financial-governance summaries from user-provided files.
-version: 1.0.0
+version: 1.0.1
 author: Rafael Ornelas Tozato
 tags:
   - scr
@@ -80,13 +80,16 @@ Preserve the source wording. Do not infer that a credit limit is a used balance,
 ### Step 5 — Explain the SCR context
 
 When relevant, explain in plain language that:
+
 - SCR records credit operations and other commitments reported by participating institutions.
-- The report may include balances, overdue obligations, credit limits, co-obligations, and credit to be released.
-- The SCR is updated from information sent periodically by institutions; it is not an instant payment confirmation.
+- The Banco Central FAQ describes debt entries above R$ 200 and separate categories for credit to be released, co-obligations, and credit limits. Apply the threshold only when explaining the current report scope, and verify the FAQ update date.
+- The report classification must be preserved. The Banco Central FAQ updated on 22/04/2026 describes "Em dia" as installments not yet due or overdue by up to 14 days, and "Vencida" as installments overdue by more than 14 days. The current report layout may combine overdue and loss classifications; do not recreate a removed column.
+- SCR information is sent by institutions monthly. A payment does not immediately rewrite the historical report; the updated position is normally visible at the end of the month following payment.
+- The separate correction procedure is not the same as the normal payment cycle. The Banco Central FAQ updated on 28/09/2026 says that, after the responsible institution detects an error and sends corrected information, the corrected data should appear in Registrato within up to 7 business days.
 - A record in SCR does not, by itself, mean the person is barred from obtaining credit.
 - The institution responsible for the reported operation is the primary party for clarification and correction requests.
 
-Use official references and current wording. Do not rely on old figures or deadlines without checking the official source.
+Use official references and current wording. State the specific FAQ answer's update date. Do not rely on old figures or deadlines without checking the official source.
 
 ### Step 6 — Produce the report
 
