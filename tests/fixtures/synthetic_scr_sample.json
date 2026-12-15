@@ -1,0 +1,43 @@
+{
+  "fixture_type": "SYNTHETIC_TEST_DATA_NOT_A_REAL_SCR_REPORT",
+  "currency": "BRL",
+  "periods": [
+    {
+      "data_base": "2026-04",
+      "records": [
+        {"institution":"Banco Aurora (fictitious)","operation":"Personal loan","category":"debt_balance","amount":1200.00,"status":"Em dia"},
+        {"institution":"Cooperativa Horizonte (fictitious)","operation":"Credit card","category":"debt_balance","amount":350.00,"status":"Vencida"},
+        {"institution":"Banco Aurora (fictitious)","operation":"Unused credit limit","category":"credit_limit","amount":2000.00,"status":"Not applicable"},
+        {"institution":"Cooperativa Horizonte (fictitious)","operation":"Guarantee","category":"co_obligation","amount":600.00,"status":"Not applicable"},
+        {"institution":"Banco Aurora (fictitious)","operation":"Contracted amount pending release","category":"credit_to_release","amount":1500.00,"status":"Not applicable"}
+      ]
+    },
+    {
+      "data_base": "2026-05",
+      "records": [
+        {"institution":"Banco Aurora (fictitious)","operation":"Personal loan","category":"debt_balance","amount":1100.00,"status":"Em dia"},
+        {"institution":"Cooperativa Horizonte (fictitious)","operation":"Credit card","category":"debt_balance","amount":350.00,"status":"Vencida"},
+        {"institution":"Banco Litoral (fictitious)","operation":"Vehicle financing","category":"debt_balance","amount":800.00,"status":"Em dia"},
+        {"institution":"Banco Aurora (fictitious)","operation":"Unused credit limit","category":"credit_limit","amount":2500.00,"status":"Not applicable"},
+        {"institution":"Cooperativa Horizonte (fictitious)","operation":"Guarantee","category":"co_obligation","amount":600.00,"status":"Not applicable"},
+        {"institution":"Banco Aurora (fictitious)","operation":"Contracted amount pending release","category":"credit_to_release","amount":1500.00,"status":"Not applicable"}
+      ]
+    }
+  ],
+  "expected": {
+    "2026-04": {
+      "debt_balance": 1550.00,
+      "credit_limit": 2000.00,
+      "co_obligation": 600.00,
+      "credit_to_release": 1500.00
+    },
+    "2026-05": {
+      "debt_balance": 2250.00,
+      "credit_limit": 2500.00,
+      "co_obligation": 600.00,
+      "credit_to_release": 1500.00
+    },
+    "debt_balance_change": 700.00,
+    "debt_balance_change_percent": 45.16129032258065
+  }
+}
