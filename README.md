@@ -33,6 +33,11 @@ Um registro no SCR não constitui, isoladamente, pontuação de crédito nem imp
 .
 ├── SKILL.md
 ├── AGENSI_LISTING_METADATA.md
+├── VALIDATION_REPORT.md
+├── tests/
+│   ├── test_reconciliation.py
+│   └── fixtures/
+│       └── synthetic_scr_sample.json
 └── references/
     ├── official-sources.md
     ├── scr-analysis-framework.md
@@ -41,9 +46,8 @@ Um registro no SCR não constitui, isoladamente, pontuação de crédito nem imp
 
 - **SKILL.md:** instruções universais da habilidade.
 - **AGENSI_LISTING_METADATA.md:** textos de anúncio, demonstração, compatibilidade, categorias e permissões.
-- **references/official-sources.md:** referências públicas do Banco Central.
-- **references/scr-analysis-framework.md:** regras de extração, classificação e conciliação.
-- **references/output-report-template.md:** modelo de relatório final.
+- **references/:** referências oficiais, regras de análise e modelo de relatório.
+- **tests/:** teste determinístico com dados explicitamente fictícios. Não substitui validação com um relatório SCR real.
 
 ## Como utilizar
 
@@ -59,19 +63,27 @@ Um registro no SCR não constitui, isoladamente, pontuação de crédito nem imp
 
 ## Referencial técnico
 
-O SCR é um sistema gerido pelo Banco Central e alimentado periodicamente pelas instituições participantes. O relatório pode apresentar dívidas, limites e outros compromissos. A consulta do titular ocorre pelo Registrato, com os requisitos de acesso definidos pelo Banco Central.
+A FAQ do Banco Central descreve dívidas no relatório em categorias como "Em dia" e "Vencida", além de outros compromissos financeiros como crédito a liberar, coobrigações e limites de crédito. A classificação deve ser preservada conforme o relatório e a versão vigente da orientação oficial.
 
-A classificação apresentada no relatório deve ser preservada. Em regra, a documentação oficial descreve como "Em dia" parcelas não vencidas ou vencidas há até 14 dias e como "Vencida" aquelas com atraso superior a 14 dias. O relatório não é atualizado instantaneamente após pagamento: as instituições enviam informações mensalmente, e a data-base precisa ser considerada na leitura.
+As informações do SCR são enviadas pelas instituições mensalmente. Um pagamento não altera imediatamente o histórico do mês anterior. A FAQ do Banco Central distingue esse ciclo normal do procedimento de correção: após a instituição responsável detectar o erro e enviar a informação corrigida, a atualização no Registrato deve ocorrer em até 7 dias úteis, conforme a orientação atualizada em 28/09/2026.
 
-Consulte as fontes oficiais e suas datas de atualização em [references/official-sources.md](references/official-sources.md).
+Consulte as referências, datas de atualização e limites de interpretação em [references/official-sources.md](references/official-sources.md).
+
+## Validação
+
+O repositório inclui um teste determinístico de conciliação com instituições e valores fictícios. O teste verifica a separação de categorias, os totais por data-base e a variação entre períodos.
+
+Para executar:
+
+```bash
+python tests/test_reconciliation.py
+```
+
+A validação com um relatório SCR real em PDF ou imagem permanece condicionada ao fornecimento de um documento de teste com dados pessoais ocultados. O teste sintético não comprova a extração por OCR nem a compatibilidade com todos os leiautes do Registrato.
 
 ## Privacidade e tratamento de dados
 
 Antes de compartilhar documentos, o usuário deve ocultar CPF, números de conta, endereços, códigos de barras, QR codes e outros identificadores desnecessários. A Skill não deve reproduzir dados pessoais completos no relatório final.
-
-## Origem do estudo
-
-Este repositório começou como documentação técnica e analítica sobre o SCR e sua relação com governança financeira. A Skill transforma esse conteúdo em um fluxo reutilizável de análise documental, sem apresentar o estudo original como integração bancária ou serviço oficial do Banco Central.
 
 ## Criador
 
@@ -79,7 +91,5 @@ Este repositório começou como documentação técnica e analítica sobre o SCR
 Engenharia Química | Garantia da Qualidade | Governança 4.0
 
 <p align="center">
-  <a href="https://www.agensi.io/creators/rafael-ornelas-tozato">Agensi Creator</a> ·
-  <a href="https://github.com/Rafael-TOZATO">GitHub</a> ·
-  <a href="https://www.linkedin.com/in/rafaeltozato81">LinkedIn</a>
+  <a href="https://github.com/Rafael-TOZATO">GitHub</a>
 </p>
